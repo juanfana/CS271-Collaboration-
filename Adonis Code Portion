@@ -1,1 +1,201 @@
 
+#include <iostream>                          // Loads the iostream library
+#include <vector>                            // Loads the vector library
+#include <string>                            // Loads the string library
+#include <fstream>                           // Loads the fstream library for file input and output
+#include <iomanip>                           // Loads the iomanip library for output formatting
+using namespace std;                         // Using namespace to avoid having to write std::
+
+vector<string> names;                        // Declares vector to store student names
+vector<double> examScores;                   // Declares vector to store student exam scores
+vector<double> homeworkAverages;             // Declares vector to store student homework averages
+
+
+int findStudent(string target) {             // Defines function to search for a student by name
+
+    for (int i = 0; i < names.size(); i++) { // Loops through the names vector
+
+        if (names[i] == target) {            // Checks if the current name matches the target name
+
+            return i;                        // Returns the index where the student was found
+
+        }                                    // Ends the if statement
+
+    }                                        // Ends the for loop
+
+    return -1;                               // Returns -1 if the student is not found
+
+}                                            // Ends the findStudent function
+
+
+void searchStudent() {                       // Defines function to search for a student
+
+    string target;                           // Declares variable to store the name being searched
+
+    cout << "Enter name to search: ";        // Prompts the user to enter a student name
+
+    getline(cin, target);                    // Reads the student's name
+
+    int index = findStudent(target);         // Calls function to find the student's index
+
+    if (index == -1) {                       // Checks if the student was not found
+
+        cout << "Student not found." << endl; // Prints a message if the student was not found
+
+    } else {                                 // Runs if the student was found
+
+        cout << "Found at position " << index + 1 << ": " << names[index]  // Prints the student's position and name
+
+             << " | Exam: " << examScores[index]                          // Prints the student's exam score
+
+             << " | Homework: " << homeworkAverages[index] << endl;       // Prints the student's homework average
+
+    }                                    // Ends the if/else statement
+
+}                                        // Ends the searchStudent function
+
+
+void updateOrDeleteStudent() {               // Defines function to update or delete a student
+
+    string target;                           // Declares variable to store the student's name
+
+    cout << "Enter name of student: ";       // Prompts the user to enter a student name
+
+    getline(cin, target);                    // Reads the student's name
+
+    int index = findStudent(target);         // Calls function to find the student's index
+
+    if (index == -1) {                       // Checks if the student was not found
+
+        cout << "Student not found." << endl; // Prints an error message if the student was not found
+
+        return;                              // Exits the function
+
+    }                                        // Ends the if statement
+
+
+    int choice;                              // Declares variable to store the user's selection
+
+    cout << "1. Update scores  2. Delete student: "; // Prompts the user to choose an action
+
+    if (!(cin >> choice)) {                  // Checks if the user entered a valid number
+
+        cin.clear();                         // Clears the input error
+
+        cin.ignore(1000, '\n');              // Discards the invalid input
+
+        cout << "Invalid selection." << endl; // Prints an error message
+
+        return;                              // Exits the function
+
+    }                                        // Ends the input validation
+
+    cin.ignore(1000, '\n');                  // Removes the leftover newline character
+
+    if (choice == 1) {                       // Checks if the user selected the update option
+
+        examScores[index] = getValidScore("New exam score (0-100): "); // Prompts for and stores the new exam score
+
+        homeworkAverages[index] = getValidScore("New homework average (0-100): "); // Prompts for and stores the new homework average
+
+        cout << "Student updated." << endl;  // Prints a message confirming the update
+
+    } else if (choice == 2) {                // Checks if the user selected the delete option
+
+        names.erase(names.begin() + index);  // Removes the student's name from the vector
+
+        examScores.erase(examScores.begin() + index); // Removes the student's exam score from the vector
+
+        homeworkAverages.erase(homeworkAverages.begin() + index); // Removes the student's homework average from the vector
+
+        cout << "Student deleted." << endl;  // Prints a message confirming the deletion
+
+    } else {                                 // Runs if the user enters another number
+
+        cout << "Invalid selection." << endl; // Prints an error message
+
+    }                                        // Ends the if/else statement
+
+}                                            // Ends the updateOrDeleteStudent function
+
+
+void swapValues(double* a, double* b) {      // Defines function to swap two values using pointers
+
+    double temp = *a;                        // Stores the value pointed to by a
+
+    *a = *b;                                 // Stores the value pointed to by b in a
+
+    *b = temp;                               // Stores the saved value in b
+
+}                                            // Ends the swapValues function
+
+
+void swapStudent(int i, int j) {             // Defines function to swap two students' records
+
+    string tempName = names[i];              // Temporarily stores the first student's name
+
+    names[i] = names[j];                     // Stores the second student's name in the first position
+
+    names[j] = tempName;                     // Stores the saved name in the second position
+
+    swapValues(&examScores[i], &examScores[j]); // Swaps the two students' exam scores using pointers
+
+    swapValues(&homeworkAverages[i], &homeworkAverages[j]); // Swaps the two students' homework averages using pointers
+
+}                                            // Ends the swapStudent function
+
+
+void sortStudents() {                        // Defines function to sort students by exam score
+
+    if (names.size() < 2) {                  // Checks if there are fewer than two students
+
+        cout << "Not enough records to sort." << endl; // Prints a message if there are not enough students
+
+        return;                              // Exits the function
+
+    }                                        // Ends the if statement
+
+    int order;                               // Declares variable to store the sorting order
+
+    cout << "1. Ascending  2. Descending: "; // Prompts the user to choose a sorting order
+
+    if (!(cin >> order) || (order != 1 && order != 2)) { // Checks if the selection is valid
+
+        cin.clear();                         // Clears the input error
+
+        cin.ignore(1000, '\n');              // Discards the invalid input
+
+        cout << "Invalid selection." << endl; // Prints an error message
+
+        return;                              // Exits the function
+
+    }                                        // Ends the input validation
+
+    cin.ignore(1000, '\n');                  // Removes the leftover newline character
+
+    for (int i = 0; i < names.size() - 1; i++) { // Loops through the vector to make sorting passes
+
+        for (int j = 0; j < names.size() - 1 - i; j++) { // Loops through neighboring student records
+
+            bool outOfOrder;                 // Declares variable to check if two scores are out of order
+
+            if (order == 1)                  // Checks if ascending order was selected
+
+                outOfOrder = examScores[j] > examScores[j + 1]; // Checks if the left score is greater than the right score
+
+            else                             // Runs if descending order was selected
+
+                outOfOrder = examScores[j] < examScores[j + 1]; // Checks if the left score is less than the right score
+
+            if (outOfOrder)                  // Checks if the two student records need to be swapped
+
+                swapStudent(j, j + 1);       // Swaps the students' names and scores
+
+        }                                    // Ends the inner for loop
+
+    }                                        // Ends the outer for loop
+
+
+    cout << "Students sorted by exam score." << endl; // Prints a message confirming the sort
+
+}                                            // Ends the sortStudents function
