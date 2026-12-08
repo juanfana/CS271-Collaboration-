@@ -1,1 +1,65 @@
+#include <iostream>   // ALL: Keyboard input and screen output
+#include <vector>     // ALL: Vectors that grow and shrink
+#include <string>     // ALL: The string type for names
+#include <fstream>    // ALL: Reading and writing text files
+#include <iomanip>    // ALL: Formatting (setw, setprecision)
+using namespace std;  // ALL: Use standard names without std::
 
+vector<string> names;            // ALL: Parallel vector: student names
+vector<double> examScores;       // ALL: Parallel vector: exam scores (same index = same student)
+vector<double> homeworkAverages; // ALL: Parallel vector: homework averages (same index)
+
+// ===================== PART 1: JUSTIN (Menu, Add, Display) =====================
+
+void showMenu() {  // JT: Prints the menu; returns nothing
+    cout << "\n===== Gradebook Manager =====" << endl;  // JT: Title
+    cout << "1. Add a student" << endl;                 // JT: Option 1
+    cout << "2. Display all students" << endl;          // JT: Option 2
+    cout << "3. Search by name" << endl;                // JT: Option 3
+    cout << "4. Update or delete a student" << endl;    // JT: Option 4
+    cout << "5. Sort by exam score" << endl;            // JT: Option 5
+    cout << "6. Show statistics" << endl;               // JT: Option 6
+    cout << "7. Save and exit" << endl;                 // JT: Option 7
+    cout << "Enter your choice: ";                      // JT: Prompt
+}  // JT: End of showMenu
+
+double getValidScore(string prompt) {  // JT: Asks until the user enters 0-100; returns it
+    double score;  // JT: Holds the number typed
+    cout << prompt;  // JT: Shows what to enter
+    while (!(cin >> score) || score < 0 || score > 100) {  // JT: Loop while input fails or is out of range
+        cin.clear();  // JT: Clears the error state after bad input
+        cin.ignore(1000, '\n');  // JT: Throws away the bad characters
+        cout << "Invalid. Enter a number from 0 to 100: ";  // JT: Asks again
+    }  // JT: End of validation loop
+    cin.ignore(1000, '\n');  // JT: Removes leftover newline so getline works later
+    return score;  // JT: Sends the valid score back
+}  // JT: End of getValidScore
+
+void addStudent() {  // JT: Adds one student to all three vectors
+    string name;  // JT: Temporary name
+    cout << "Enter student name: ";  // JT: Prompt
+    getline(cin, name);  // JT: Reads the full name including spaces
+    if (name == "") {  // JT: Rejects an empty name
+        cout << "Name cannot be empty." << endl;  // JT: Error message
+        return;  // JT: Leaves without adding
+    }  // JT: End of empty check
+    double exam = getValidScore("Enter exam score (0-100): ");  // JT: Gets a valid exam score
+    double hw = getValidScore("Enter homework average (0-100): ");  // JT: Gets a valid homework average
+    names.push_back(name);  // JT: Adds name to the end of names
+    examScores.push_back(exam);  // JT: Adds exam at the same index
+    homeworkAverages.push_back(hw);  // JT: Adds homework at the same index
+    cout << "Student added." << endl;  // JT: Confirms success
+}  // JT: End of addStudent
+
+void displayStudents() {  // JT: Shows every record in columns
+    if (names.size() == 0) {  // JT: Checks for an empty gradebook
+        cout << "No student records." << endl;  // JT: Empty message
+        return;  // JT: Leaves the function
+    }  // JT: End of empty check
+    cout << fixed << setprecision(2);  // JT: Shows two decimal places
+    cout << left << setw(5) << "#" << setw(20) << "Name" << setw(10) << "Exam" << "Homework" << endl;  // JT: Column headings
+    for (int i = 0; i < names.size(); i++) {  // JT: Visits each student by index
+        cout << left << setw(5) << i + 1 << setw(20) << names[i]  // JT: Row number and name
+             << setw(10) << examScores[i] << homeworkAverages[i] << endl;  // JT: Exam and homework
+    }  // JT: End of display loop
+}  // JT: End of displayStudents
