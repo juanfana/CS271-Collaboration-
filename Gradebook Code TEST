@@ -16,7 +16,11 @@ vector<double> homeworkAverages; // Stores homework averages at matching indexes
 
 
 
+
      ===================== PART 1: JUSTIN =====================
+
+
+
 
 void showMenu() {  // JT: Prints the menu; returns nothing
     cout << "\n===== Gradebook Manager =====" << endl;
@@ -91,6 +95,7 @@ void displayStudents() {  // JT: Displays every student record
 
 
 ===================== PART 2: ADONIS =====================
+
 
 
 
@@ -234,7 +239,11 @@ void sortStudents() {  // Sorts students by exam score
 
 
 
+
     ===================== PART 3: JUAN =====================
+
+
+
 
 void showStatistics() {
     if (names.empty()) {
@@ -368,7 +377,9 @@ void loadFromFile() {
     cout << "Saved records loaded successfully." << endl;
 }
 
-// ===================== MAIN PROGRAM =====================
+
+===================== MAIN PROGRAM =====================
+
 
 int main() {
 
