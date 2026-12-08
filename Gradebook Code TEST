@@ -8,11 +8,11 @@
 
 using namespace std;  // Allows us to use names without repeatedly writing std::
 
-   ===================== STUDENT DATA =====================
+   ===================== STUDENT DATA SECTION =====================
 
-vector<string> names;            // ALL: Stores student names
-vector<double> examScores;       // ALL: Stores exam scores at matching indexes
-vector<double> homeworkAverages; // ALL: Stores homework averages at matching indexes
+vector<string> names;            // Stores student names
+vector<double> examScores;       // Stores exam scores at matching indexes
+vector<double> homeworkAverages; // Stores homework averages at matching indexes
 
 
 
