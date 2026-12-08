@@ -1,22 +1,15 @@
-#include <iostream>  // Enables keyboard input and screen output.
+#include <iostream>  // lets you use keyboard input and screen output.
+#include <vector>  // gives you access to vectors that can grow or shrink.
+#include <string>  // unlocks the string type for a wide variation of uses.
+#include <fstream>  // lets us read and write text files.
+#include <iomanip>  // this is fo decimal output formatting.
+using namespace std;  // with this you dont have to use "std::".
 
-#include <vector>  // Enables vectors that can grow or shrink.
-
-#include <string>  // Enables the string type for names.
-
-#include <fstream>  // Enables reading and writing text files.
-
-#include <iomanip>  // Enables decimal output formatting.
-
-using namespace std;  // Allows standard commands without std::.
-
-vector<string> names;  // Stores student names in a vector.
-
+vector<string> names;  // this is for storing the student names in a vector.
 vector<int> grades;  // Stores grades at matching indexes.
+void showStatistics() {  // Starts the statistics function but also returns no value.
 
-void showStatistics() {  // Starts the statistics function; returns no value.
-
-    if (grades.size() == 0) {  // Checks whether there are no grades.
+    if (grades.size() == 0) {  // Checks if there are grades or not.
 
         cout << "No student records." << endl;  // Displays a message when the gradebook is empty.
 
@@ -24,37 +17,36 @@ void showStatistics() {  // Starts the statistics function; returns no value.
 
     }  // Ends the empty-gradebook check.
 
-    int total = 0, count = 0, threshold;  // Starts total and counter at zero; declares the cutoff.
+    int total = 0, count = 0, threshold;  // gonna Start total and counter at zero but also declares the cutoff.
 
-    int highest = grades[0], lowest = grades[0];  // Uses the first grade as the starting maximum and minimum.
+    int highest = grades[0], lowest = grades[0];  // its going to Use the first grade as the starting maximum and minimum.
 
-    cout << "Enter grade threshold: ";  // Asks the user for a cutoff grade.
+    cout << "Enter grade threshold: ";  // this if for Asking the user for a cutoff grade.
 
     if (!(cin >> threshold) || threshold < 0 || threshold > 100) {  // Rejects failed input or a value outside 0–100.
 
-        cout << "Invalid threshold." << endl;  // Displays an error for an invalid cutoff.
+        cout << "Invalid threshold." << endl;  // will show an error message for an invalid cutoff.
 
         return;  // Leaves the statistics function.
 
     }  // Ends the cutoff validation block.
 
-Statistics (part 2)
 
-    for (int i = 0; i < grades.size(); i++) {  // Visits each grade, starting at index zero.
+    for (int i = 0; i < grades.size(); i++) {  // loop that Visits each grade, first starting at index zero.
 
-        total += grades[i];  // Adds the current grade to the running total.
+        total += grades[i];  // will add the current grade to the running total.
 
         if (grades[i] > highest)  // Checks whether this grade exceeds the current maximum.
 
-            highest = grades[i];  // Replaces the maximum with the current grade.
+            highest = grades[i];  // then this line Replaces the maximum with the current grade.
 
-        if (grades[i] < lowest)  // Checks whether this grade is below the current minimum.
+        if (grades[i] < lowest)  // this statement checks whether this grade is below the current minimum.
 
             lowest = grades[i];  // Replaces the minimum with the current grade.
 
-        if (grades[i] > threshold)  // Checks whether this grade is strictly above the cutoff.
+        if (grades[i] > threshold)  // statement that Check whether this grade is strictly above the cutoff.
 
-            count++;  // Adds one to the number of qualifying grades.
+            count++;  // counter that will add one to the number of qualifying grades.
 
     }  // Ends the loop after all grades have been visited.
 
@@ -64,27 +56,25 @@ Statistics (part 2)
 
     cout << fixed << setprecision(2);  // Formats decimal output to two places.
 
-    cout << "Average: " << average << endl;  // Displays the calculated average.
+    cout << "Average: " << average << endl;  // this is for showing the calculated average.
 
-    cout << "Highest: " << highest << endl;  // Displays the largest grade.
+    cout << "Highest: " << highest << endl;  // shows which is the largest grade.
 
-    cout << "Lowest: " << lowest << endl;  // Displays the smallest grade.
+    cout << "Lowest: " << lowest << endl;  // going to show the smallest grade.
 
-    cout << "Above threshold: " << count << endl;  // Displays how many grades exceeded the cutoff.
+    cout << "Above threshold: " << count << endl;  // shows how many grades exceeded the cutoff.
 
 }  // Ends the statistics function.
-
-Saving and loading records
 
 void saveToFile() {  // Starts the function that saves student records.
 
     ofstream outFile;  // Declares an output file stream for writing.
 
-    outFile.open("gradebook.txt");  // Opens the text file, replacing its old contents.
+    outFile.open("gradebook.txt");  // Opens the text file and replaces its old contents.
 
-    if (!outFile.is_open()) {  // Checks whether opening the file failed.
+    if (!outFile.is_open()) {  // Checks whether opening the file failed or if it worked.
 
-        cerr << "Unable to save records." << endl;  // Displays a file-opening error.
+        cerr << "Unable to save records." << endl;  // shows a file-opening error.
 
         return;  // Leaves the function without attempting to write.
 
@@ -114,15 +104,15 @@ void loadFromFile() {  // Starts the function that restores saved records.
 
     }  // Ends the file-opening check.
 
-    string name;  // Temporarily holds a student name read from the file.
+    string name;  // This will Temporarily hold a student name read from the file.
 
-    int grade;  // Temporarily holds a grade read from the file.
+    int grade;  // This variable Temporarily holds a grade read from the file.
 
     while (inFile >> name >> grade) {  // Repeats while a complete name and grade can be read.
 
-        names.push_back(name);  // Adds the name to the end of the names vector.
+        names.push_back(name);  // Adds the name to the end of the names in the vector.
 
-        grades.push_back(grade);  // Adds the matching grade to the end of the grades vector.
+        grades.push_back(grade);  // Adds the matching grade to the end of the grades in the vector.
 
     }  // Ends the loop when reading fails or reaches the end.
 
