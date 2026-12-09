@@ -1,1 +1,448 @@
+#include <iostream>   // Allows keyboard input and screen output using cin and cout.
+#include <vector>     // Allows us to create vectors that can grow or shrink.
+#include <string>     // Allows us to store student names as strings.
+#include <fstream>    // Allows us to read from and write to text files.
+#include <iomanip>    // Allows us to format output using setw, setprecision, and quoted.
+#include <limits>     // Allows us to clear invalid input from the input stream.
 
+using namespace std;  // Allows us to use standard C++ names without repeatedly writing std::.
+
+// The same index in names, examScores, and homeworkAverages represents the same student.
+// These three vectors are created in main and passed into every function that needs them.
+
+// ===================== PART 1: JUSTIN =====================
+
+void showMenu() {  // JT: Displays the main menu and returns nothing.
+    cout << "\n===== Gradebook Manager =====" << endl;  // JT: Displays the title of the program.
+    cout << "1. Add a student" << endl;                 // JT: Displays option 1 for adding a student.
+    cout << "2. Display all students" << endl;          // JT: Displays option 2 for viewing all students.
+    cout << "3. Search by name" << endl;                // JT: Displays option 3 for searching by name.
+    cout << "4. Update or delete a student" << endl;    // JT: Displays option 4 for updating or deleting.
+    cout << "5. Sort by exam score" << endl;            // JT: Displays option 5 for sorting exam scores.
+    cout << "6. Show statistics" << endl;               // JT: Displays option 6 for viewing statistics.
+    cout << "7. Save and exit" << endl;                 // JT: Displays option 7 for saving and exiting.
+    cout << "Enter your choice: ";                      // JT: Asks the user which menu option they want.
+}  // JT: Ends the showMenu function.
+
+double getValidScore(const string& prompt) {  // JT: Asks for a valid score between 0 and 100 and returns it.
+    double score;  // JT: Creates a variable to temporarily hold the score entered by the user.
+
+    cout << prompt;  // JT: Displays the message asking the user to enter a score.
+
+    while (!(cin >> score) || score < 0 || score > 100) {  // JT: Repeats while the input fails or is outside 0 to 100.
+        cin.clear();  // JT: Clears the error state so the program can accept input again.
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');  // JT: Removes the invalid input from the input stream.
+        cout << "Invalid. Enter a number from 0 to 100: ";  // JT: Asks the user to enter a valid score again.
+    }  // JT: Ends the score validation loop.
+
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');  // JT: Removes the leftover newline so getline works properly.
+    return score;  // JT: Sends the valid score back to the function that called it.
+}  // JT: Ends the getValidScore function.
+
+void addStudent(vector<string>& names, vector<double>& examScores,
+                vector<double>& homeworkAverages) {  // JT: Adds one student and two scores to the three vectors.
+    string name;  // JT: Creates a temporary variable to hold the student's name.
+
+    cout << "Enter student name: ";  // JT: Asks the user to enter a student's name.
+    getline(cin, name);  // JT: Reads the entire name, including spaces.
+
+    if (name.empty()) {  // JT: Checks whether the user entered an empty name.
+        cout << "Name cannot be empty." << endl;  // JT: Displays an error message if no name was entered.
+        return;  // JT: Leaves the function without adding an incomplete student record.
+    }  // JT: Ends the empty-name check.
+
+    double exam = getValidScore("Enter exam score (0-100): ");  // JT: Gets a valid exam score from the user.
+    double hw = getValidScore("Enter homework average (0-100): ");  // JT: Gets a valid homework average from the user.
+
+    names.push_back(name);  // JT: Adds the student's name to the end of the names vector.
+    examScores.push_back(exam);  // JT: Adds the matching exam score to the examScores vector.
+    homeworkAverages.push_back(hw);  // JT: Adds the matching homework average to the homeworkAverages vector.
+
+    cout << "Student added." << endl;  // JT: Confirms that the student was successfully added.
+}  // JT: Ends the addStudent function.
+
+void displayStudents(const vector<string>& names, const vector<double>& examScores,
+                     const vector<double>& homeworkAverages) {  // JT: Displays every student record in columns.
+    if (names.empty()) {  // JT: Checks whether the gradebook currently has any student names.
+        cout << "No student records." << endl;  // JT: Displays a message if there are no students.
+        return;  // JT: Leaves the function because there is nothing to display.
+    }  // JT: Ends the empty-gradebook check.
+
+    cout << fixed << setprecision(2);  // JT: Makes decimal scores display with exactly two decimal places.
+
+    // JT: Displays the column headings using setw to organize the spacing.
+    cout << left << setw(5) << "#"
+         << setw(25) << "Name"
+         << setw(12) << "Exam"
+         << "Homework" << endl;
+
+    for (size_t i = 0; i < names.size(); i++) {  // JT: Visits every student using their vector index, starting at zero.
+        cout << left << setw(5) << i + 1  // JT: Displays the student's position, starting at 1 instead of 0.
+             << setw(25) << names[i]  // JT: Displays the student's name.
+             << setw(12) << examScores[i]  // JT: Displays the exam score at the matching index.
+             << homeworkAverages[i] << endl;  // JT: Displays the matching homework average.
+    }  // JT: Ends the loop after every student has been displayed.
+}  // JT: Ends the displayStudents function.
+
+
+// ===================== PART 2: ADONIS =====================
+
+// ADONIS: Searches for a student's name and returns its vector index, or -1 if not found.
+int findStudent(const vector<string>& names, const string& target) {
+    // ADONIS: Checks every name in the names vector.
+    for (size_t i = 0; i < names.size(); i++) {
+        if (names[i] == target) {  // ADONIS: Checks whether the current name matches the name being searched for.
+            return (int)i;  // ADONIS: Returns the index where the matching student was found.
+        }  // ADONIS: Ends the name comparison.
+    }  // ADONIS: Ends the search loop.
+
+    return -1;  // ADONIS: Returns -1 to indicate that the student could not be found.
+}  // ADONIS: Ends the findStudent function.
+
+// ADONIS: Allows the user to search for a student by name.
+void searchStudent(const vector<string>& names, const vector<double>& examScores,
+                   const vector<double>& homeworkAverages) {
+    string target;  // ADONIS: Creates a variable to hold the name being searched for.
+
+    cout << "Enter name to search: ";  // ADONIS: Asks the user which student they want to find.
+    getline(cin, target);  // ADONIS: Reads the full name entered by the user.
+
+    int index = findStudent(names, target);  // ADONIS: Calls findStudent and stores the returned index.
+
+    if (index == -1) {  // ADONIS: Checks whether the search returned -1.
+        cout << "Student not found." << endl;  // ADONIS: Displays a message if the student does not exist.
+    }  // ADONIS: Ends the not-found branch.
+    else {  // ADONIS: Runs when a matching student was found.
+        cout << fixed << setprecision(2);  // ADONIS: Formats the displayed scores to two decimal places.
+
+        // ADONIS: Displays the student's position, name, exam score, and homework average.
+        cout << "Found at position " << index + 1 << ": "
+             << names[index]
+             << " | Exam: " << examScores[index]
+             << " | Homework: " << homeworkAverages[index]
+             << endl;
+    }  // ADONIS: Ends the search result condition.
+}  // ADONIS: Ends the searchStudent function.
+
+// ADONIS: Allows the user to update or delete an existing student.
+void updateOrDeleteStudent(vector<string>& names, vector<double>& examScores,
+                           vector<double>& homeworkAverages) {
+    string target;  // ADONIS: Holds the name of the student the user wants to change.
+
+    cout << "Enter name of student: ";  // ADONIS: Asks the user to enter the student's name.
+    getline(cin, target);  // ADONIS: Reads the full name, including spaces.
+
+    int index = findStudent(names, target);  // ADONIS: Searches for the student and stores their index.
+
+    if (index == -1) {  // ADONIS: Checks whether the student was not found.
+        cout << "Student not found." << endl;  // ADONIS: Displays an error message.
+        return;  // ADONIS: Leaves the function because there is no student to update or delete.
+    }  // ADONIS: Ends the student-not-found check.
+
+    int choice;  // ADONIS: Creates a variable to store the user's update or delete selection.
+
+    cout << "1. Update scores  2. Delete student: ";  // ADONIS: Displays the available actions.
+
+    if (!(cin >> choice)) {  // ADONIS: Checks whether the user entered a valid integer.
+        cin.clear();  // ADONIS: Clears the input error state.
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');  // ADONIS: Removes invalid characters from the input stream.
+        cout << "Invalid selection." << endl;  // ADONIS: Informs the user that the selection was invalid.
+        return;  // ADONIS: Leaves the function without changing the student record.
+    }  // ADONIS: Ends the input validation check.
+
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');  // ADONIS: Clears the leftover newline before any further input.
+
+    if (choice == 1) {  // ADONIS: Runs when the user chooses to update the student's scores.
+        examScores[index] =
+            getValidScore("New exam score (0-100): ");  // ADONIS: Gets a new valid exam score and replaces the old one.
+
+        homeworkAverages[index] =
+            getValidScore("New homework average (0-100): ");  // ADONIS: Gets a new valid homework average and replaces the old one.
+
+        cout << "Student updated." << endl;  // ADONIS: Confirms that the scores were successfully updated.
+    }  // ADONIS: Ends the update branch.
+    else if (choice == 2) {  // ADONIS: Runs when the user chooses to delete the student.
+        names.erase(names.begin() + index);  // ADONIS: Removes the student's name from the names vector.
+        examScores.erase(examScores.begin() + index);  // ADONIS: Removes the matching exam score.
+        homeworkAverages.erase(homeworkAverages.begin() + index);  // ADONIS: Removes the matching homework average.
+
+        cout << "Student deleted." << endl;  // ADONIS: Confirms that the student was successfully deleted.
+    }  // ADONIS: Ends the delete branch.
+    else {  // ADONIS: Runs if the user enters a number other than 1 or 2.
+        cout << "Invalid selection." << endl;  // ADONIS: Displays an error message for an invalid choice.
+    }  // ADONIS: Ends the update and delete selection.
+}  // ADONIS: Ends the updateOrDeleteStudent function.
+
+// ADONIS: Swaps two double values using pointers.
+void swapValues(double* a, double* b) {
+    double temp = *a;  // ADONIS: Temporarily stores the value pointed to by a.
+    *a = *b;  // ADONIS: Replaces the value pointed to by a with the value pointed to by b.
+    *b = temp;  // ADONIS: Places the original value of a into the location pointed to by b.
+}  // ADONIS: Ends the swapValues function.
+
+// ADONIS: Swaps two complete student records so all three vectors stay synchronized.
+void swapStudent(vector<string>& names, vector<double>& examScores,
+                 vector<double>& homeworkAverages, int i, int j) {
+    string tempName = names[i];  // ADONIS: Temporarily stores the first student's name.
+
+    names[i] = names[j];  // ADONIS: Moves the second student's name into the first position.
+    names[j] = tempName;  // ADONIS: Moves the original first student's name into the second position.
+
+    swapValues(&examScores[i], &examScores[j]);  // ADONIS: Swaps the two exam scores using their memory addresses.
+    swapValues(&homeworkAverages[i], &homeworkAverages[j]);  // ADONIS: Swaps the matching homework averages.
+}  // ADONIS: Ends the swapStudent function.
+
+// ADONIS: Sorts student records by exam score using bubble sort.
+void sortStudents(vector<string>& names, vector<double>& examScores,
+                  vector<double>& homeworkAverages) {
+    if (names.size() < 2) {  // ADONIS: Checks whether there are fewer than two students to sort.
+        cout << "Not enough records to sort." << endl;  // ADONIS: Explains that sorting requires at least two records.
+        return;  // ADONIS: Leaves the function because sorting is unnecessary.
+    }  // ADONIS: Ends the record-count check.
+
+    int order;  // ADONIS: Stores whether the user wants ascending or descending order.
+
+    cout << "1. Ascending  2. Descending: ";  // ADONIS: Asks the user to choose the sorting direction.
+
+    if (!(cin >> order) || (order != 1 && order != 2)) {  // ADONIS: Checks whether the input is valid and is 1 or 2.
+        cin.clear();  // ADONIS: Clears the input error state.
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');  // ADONIS: Removes invalid input from the stream.
+        cout << "Invalid selection." << endl;  // ADONIS: Displays an error message.
+        return;  // ADONIS: Leaves without sorting the records.
+    }  // ADONIS: Ends the sorting-choice validation.
+
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');  // ADONIS: Removes the leftover newline.
+
+    int n = (int)names.size();  // ADONIS: Stores the size as a signed int to avoid unsigned underflow in the loops.
+
+    // ADONIS: Bubble sort compares neighboring exam scores and moves records into the correct order.
+    for (int i = 0; i < n - 1; i++) {
+        // ADONIS: Controls how many neighboring comparisons happen during each pass.
+        for (int j = 0; j < n - 1 - i; j++) {
+
+            bool outOfOrder;  // ADONIS: Stores whether the two neighboring scores need to be swapped.
+
+            if (order == 1) {  // ADONIS: Checks whether the user selected ascending order.
+                outOfOrder = examScores[j] > examScores[j + 1];  // ADONIS: Swaps when the left score is greater than the right score.
+            }  // ADONIS: Ends the ascending branch.
+            else {  // ADONIS: Runs when the user selected descending order.
+                outOfOrder = examScores[j] < examScores[j + 1];  // ADONIS: Swaps when the left score is less than the right score.
+            }  // ADONIS: Ends the sorting-direction condition.
+
+            if (outOfOrder) {  // ADONIS: Checks whether the neighboring student records are in the wrong order.
+                swapStudent(names, examScores, homeworkAverages, j, j + 1);  // ADONIS: Swaps both complete records to keep names and scores together.
+            }  // ADONIS: Ends the swapping condition.
+        }  // ADONIS: Ends the inner comparison loop.
+    }  // ADONIS: Ends the outer bubble sort loop.
+
+    cout << "Students sorted by exam score." << endl;  // ADONIS: Confirms that sorting has finished.
+}  // ADONIS: Ends the sortStudents function.
+
+
+// ===================== PART 3: JUAN =====================
+
+// JUAN: Calculates and displays statistics for all student records.
+void showStatistics(const vector<string>& names, const vector<double>& examScores,
+                    const vector<double>& homeworkAverages) {
+    if (names.empty()) {  // JUAN: Checks whether the gradebook contains any students.
+        cout << "No student records." << endl;  // JUAN: Displays a message if there are no records.
+        return;  // JUAN: Leaves the function to prevent invalid calculations.
+    }  // JUAN: Ends the empty-gradebook check.
+
+    double examTotal = 0;  // JUAN: Starts the running total of exam scores at zero.
+    double homeworkTotal = 0;  // JUAN: Starts the running total of homework averages at zero.
+
+    double highestExam = examScores[0];  // JUAN: Uses the first exam score as the starting highest score.
+    double lowestExam = examScores[0];  // JUAN: Uses the first exam score as the starting lowest score.
+
+    double highestHomework = homeworkAverages[0];  // JUAN: Uses the first homework average as the starting highest value.
+    double lowestHomework = homeworkAverages[0];  // JUAN: Uses the first homework average as the starting lowest value.
+
+    int threshold;  // JUAN: Stores the exam grade cutoff entered by the user.
+    int count = 0;  // JUAN: Starts a counter for students above the threshold at zero.
+
+    cout << "Enter exam grade threshold: ";  // JUAN: Asks the user to enter an exam score cutoff.
+
+    if (!(cin >> threshold) || threshold < 0 || threshold > 100) {  // JUAN: Rejects failed input or a threshold outside 0 to 100.
+        cin.clear();  // JUAN: Clears the input error state.
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');  // JUAN: Removes invalid characters from the input stream.
+        cout << "Invalid threshold." << endl;  // JUAN: Displays an error message for an invalid threshold.
+        return;  // JUAN: Leaves the statistics function without calculating anything.
+    }  // JUAN: Ends the threshold validation.
+
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');  // JUAN: Removes the leftover newline from the input stream.
+
+    // JUAN: Visits every student and calculates the totals, highest scores, lowest scores, and threshold count.
+    for (size_t i = 0; i < names.size(); i++) {
+
+        examTotal += examScores[i];  // JUAN: Adds the current student's exam score to the running exam total.
+        homeworkTotal += homeworkAverages[i];  // JUAN: Adds the current student's homework average to the running total.
+
+        if (examScores[i] > highestExam) {  // JUAN: Checks whether the current exam score is higher than the current maximum.
+            highestExam = examScores[i];  // JUAN: Replaces the highest exam score with the current score.
+        }  // JUAN: Ends the highest exam comparison.
+
+        if (examScores[i] < lowestExam) {  // JUAN: Checks whether the current exam score is lower than the current minimum.
+            lowestExam = examScores[i];  // JUAN: Replaces the lowest exam score with the current score.
+        }  // JUAN: Ends the lowest exam comparison.
+
+        if (homeworkAverages[i] > highestHomework) {  // JUAN: Checks whether the current homework average is a new maximum.
+            highestHomework = homeworkAverages[i];  // JUAN: Updates the highest homework average.
+        }  // JUAN: Ends the highest homework comparison.
+
+        if (homeworkAverages[i] < lowestHomework) {  // JUAN: Checks whether the current homework average is a new minimum.
+            lowestHomework = homeworkAverages[i];  // JUAN: Updates the lowest homework average.
+        }  // JUAN: Ends the lowest homework comparison.
+
+        if (examScores[i] > threshold) {  // JUAN: Checks whether the student's exam score is strictly above the threshold.
+            count++;  // JUAN: Increases the counter by one when the student qualifies.
+        }  // JUAN: Ends the threshold comparison.
+    }  // JUAN: Ends the loop after every student has been checked.
+
+    // JUAN: Calculates the averages by dividing each total by the number of students.
+    double examAverage = examTotal / names.size();  // JUAN: Calculates the average exam score.
+    double homeworkAverage = homeworkTotal / names.size();  // JUAN: Calculates the average homework score.
+
+    cout << fixed << setprecision(2);  // JUAN: Formats all decimal statistics to display two decimal places.
+
+    cout << "\n===== Gradebook Statistics =====" << endl;  // JUAN: Displays the statistics section title.
+
+    cout << "\nEXAM SCORES" << endl;  // JUAN: Displays the heading for exam statistics.
+    cout << "Total: " << examTotal << endl;  // JUAN: Displays the total of all exam scores.
+    cout << "Average: " << examAverage << endl;  // JUAN: Displays the average exam score.
+    cout << "Highest: " << highestExam << endl;  // JUAN: Displays the highest exam score.
+    cout << "Lowest: " << lowestExam << endl;  // JUAN: Displays the lowest exam score.
+
+    cout << "\nHOMEWORK AVERAGES" << endl;  // JUAN: Displays the heading for homework statistics.
+    cout << "Total: " << homeworkTotal << endl;  // JUAN: Displays the total of all homework averages.
+    cout << "Average: " << homeworkAverage << endl;  // JUAN: Displays the average homework score.
+    cout << "Highest: " << highestHomework << endl;  // JUAN: Displays the highest homework average.
+    cout << "Lowest: " << lowestHomework << endl;  // JUAN: Displays the lowest homework average.
+
+    cout << "\nStudents above exam threshold: " << count << endl;  // JUAN: Displays how many students scored above the cutoff.
+}  // JUAN: Ends the showStatistics function.
+
+// JUAN: Saves all student records into a text file so they can be used again later.
+void saveToFile(const vector<string>& names, const vector<double>& examScores,
+                const vector<double>& homeworkAverages) {
+    ofstream outFile("gradebook.txt");  // JUAN: Opens gradebook.txt for writing and creates it if it does not exist.
+
+    if (!outFile.is_open()) {  // JUAN: Checks whether the output file failed to open.
+        cerr << "Unable to save records." << endl;  // JUAN: Displays an error message if saving is not possible.
+        return;  // JUAN: Leaves the function without attempting to write.
+    }  // JUAN: Ends the file-opening check.
+
+    // JUAN: Visits every student and saves their name, exam score, and homework average.
+    for (size_t i = 0; i < names.size(); i++) {
+        outFile << quoted(names[i]) << " "  // JUAN: Writes the full name in quotation marks so spaces are preserved.
+                << examScores[i] << " "  // JUAN: Writes the matching exam score.
+                << homeworkAverages[i] << endl;  // JUAN: Writes the matching homework average and moves to the next line.
+    }  // JUAN: Ends the saving loop.
+
+    outFile.close();  // JUAN: Closes the file after all student records have been written.
+
+    cout << "Records saved successfully." << endl;  // JUAN: Confirms that the records were saved.
+}  // JUAN: Ends the saveToFile function.
+
+// JUAN: Loads previously saved student records from the text file.
+void loadFromFile(vector<string>& names, vector<double>& examScores,
+                  vector<double>& homeworkAverages) {
+    ifstream inFile("gradebook.txt");  // JUAN: Opens gradebook.txt for reading previously saved information.
+
+    if (!inFile.is_open()) {  // JUAN: Checks whether the saved file could not be opened.
+        cout << "No saved file could be opened. Starting a new gradebook."
+             << endl;  // JUAN: Explains that the program will start without previously saved records.
+        return;  // JUAN: Leaves the function so the program can continue.
+    }  // JUAN: Ends the file-opening check.
+
+    string name;  // JUAN: Temporarily holds a student name read from the file.
+    double exam, homework;  // JUAN: Temporarily holds the exam score and homework average read from the file.
+
+    // JUAN: Repeats while a complete student name and both scores can be read successfully.
+    while (inFile >> quoted(name) >> exam >> homework) {
+
+        // JUAN: Checks whether either saved score is outside the allowed range of 0 to 100.
+        if (exam < 0 || exam > 100 ||
+            homework < 0 || homework > 100) {
+            continue;  // JUAN: Skips the invalid record and moves on to the next one.
+        }  // JUAN: Ends the saved-score validation.
+
+        names.push_back(name);  // JUAN: Adds the loaded student name to the names vector.
+        examScores.push_back(exam);  // JUAN: Adds the matching exam score to the examScores vector.
+        homeworkAverages.push_back(homework);  // JUAN: Adds the matching homework average to the homeworkAverages vector.
+    }  // JUAN: Ends the loading loop when the file has no more complete records.
+
+    inFile.close();  // JUAN: Closes the input file after reading all available records.
+
+    cout << "Saved records loaded successfully." << endl;  // JUAN: Confirms that the saved records were loaded.
+}  // JUAN: Ends the loadFromFile function.
+
+
+// ===================== MAIN PROGRAM =====================
+
+// ALL: Controls the entire Gradebook Manager program.
+int main() {
+    vector<string> names;             // ALL: Stores the names of all students.
+    vector<double> examScores;        // ALL: Stores exam scores at matching indexes.
+    vector<double> homeworkAverages;  // ALL: Stores homework averages at matching indexes.
+
+    loadFromFile(names, examScores, homeworkAverages);  // ALL: Loads previously saved records when the program starts.
+
+    int choice;  // ALL: Creates a variable to store the user's main menu selection.
+
+    // ALL: Repeats the menu and its actions until the user chooses option 7.
+    do {
+        showMenu();  // ALL: Calls showMenu to display all available program options.
+
+        if (!(cin >> choice)) {  // ALL: Checks whether the user entered a valid integer for the menu.
+            if (cin.eof()) break;  // ALL: Stops the program if input has ended so the loop cannot repeat forever.
+            cin.clear();  // ALL: Clears the input error state if the entry was invalid.
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');  // ALL: Removes the invalid input from the stream.
+            cout << "Invalid input. Enter a number from 1 to 7."
+                 << endl;  // ALL: Tells the user to enter a valid menu number.
+            choice = 0;  // ALL: Resets choice so the loop condition does not use a stale value.
+            continue;  // ALL: Skips the rest of this loop iteration and displays the menu again.
+        }  // ALL: Ends the main menu input validation.
+
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');  // ALL: Removes the leftover newline before functions that use getline.
+
+        switch (choice) {  // ALL: Checks the user's choice and runs the matching program function.
+
+            case 1:
+                addStudent(names, examScores, homeworkAverages);  // ALL: Adds a new student and their scores.
+                break;  // ALL: Ends case 1 and prevents the next case from running.
+
+            case 2:
+                displayStudents(names, examScores, homeworkAverages);  // ALL: Displays all student records.
+                break;  // ALL: Ends case 2.
+
+            case 3:
+                searchStudent(names, examScores, homeworkAverages);  // ALL: Searches for a student by name.
+                break;  // ALL: Ends case 3.
+
+            case 4:
+                updateOrDeleteStudent(names, examScores, homeworkAverages);  // ALL: Updates or deletes a student record.
+                break;  // ALL: Ends case 4.
+
+            case 5:
+                sortStudents(names, examScores, homeworkAverages);  // ALL: Sorts students by exam score.
+                break;  // ALL: Ends case 5.
+
+            case 6:
+                showStatistics(names, examScores, homeworkAverages);  // ALL: Calculates and displays gradebook statistics.
+                break;  // ALL: Ends case 6.
+
+            case 7:
+                saveToFile(names, examScores, homeworkAverages);  // ALL: Saves all current records before the program exits.
+                cout << "Exiting Gradebook Manager." << endl;  // ALL: Displays the program's exit message.
+                break;  // ALL: Ends case 7.
+
+            default:
+                cout << "Invalid choice. Enter a number from 1 to 7."
+                     << endl;  // ALL: Displays an error if the user enters a number outside the menu options.
+        }  // ALL: Ends the switch statement.
+
+    } while (choice != 7);  // ALL: Repeats the menu until the user chooses option 7.
+
+    return 0;  // ALL: Ends the program successfully and returns zero to the operating system.
+}  // ALL: Ends the main function.
