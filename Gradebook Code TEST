@@ -19,8 +19,7 @@ The same index in all three vectors represents the same student.
 
 ===================== PART 1: JUSTIN =====================
 
-// JT: Displays the main menu and returns nothing.
-void showMenu() {
+void showMenu() {  // JT: Displays the main menu and returns nothing.
     cout << "\n===== Gradebook Manager =====" << endl;  // JT: Displays the title of the program.
     cout << "1. Add a student" << endl;                 // JT: Displays option 1 for adding a student.
     cout << "2. Display all students" << endl;          // JT: Displays option 2 for viewing all students.
@@ -32,25 +31,21 @@ void showMenu() {
     cout << "Enter your choice: ";                       // JT: Asks the user which menu option they want.
 }  // JT: Ends the showMenu function.
 
-// JT: Asks the user for a valid score between 0 and 100 and returns that score.
-double getValidScore(string prompt) {
+double getValidScore(string prompt) {   // JT: Asks the user for a valid score between 0 and 100 and returns that score.
     double score;  // JT: Creates a variable to temporarily hold the score entered by the user.
 
     cout << prompt;  // JT: Displays the message asking the user to enter a score.
 
-    // JT: Repeats while the input fails or the score is outside the valid range.
-    while (!(cin >> score) || score < 0 || score > 100) {
-        cin.clear();  // JT: Clears the error state so the program can accept input again.
+    
+    while (!(cin >> score) || score < 0 || score > 100) {     // JT: Repeats while the input fails or the score is outside the valid range.        cin.clear();  // JT: Clears the error state so the program can accept input again.
         cin.ignore(numeric_limits<streamsize>::max(), '\n');  // JT: Removes the invalid input from the input stream.
         cout << "Invalid. Enter a number from 0 to 100: ";  // JT: Asks the user to enter a valid score again.
     }  // JT: Ends the score validation loop.
-
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');  // JT: Removes the leftover newline so getline works properly.
+      cin.ignore(numeric_limits<streamsize>::max(), '\n');  // JT: Removes the leftover newline so getline works properly.
     return score;  // JT: Sends the valid score back to the function that called it.
 }  // JT: Ends the getValidScore function.
 
-// JT: Adds one student and their two scores to the three matching vectors.
-void addStudent() {
+void addStudent() { // JT: Adds one student and their two scores to the three matching vectors.
     string name;  // JT: Creates a temporary variable to hold the student's name.
 
     cout << "Enter student name: ";  // JT: Asks the user to enter a student's name.
@@ -71,11 +66,10 @@ void addStudent() {
     cout << "Student added." << endl;  // JT: Confirms that the student was successfully added.
 }  // JT: Ends the addStudent function.
 
-// JT: Displays every student record in organized columns.
-void displayStudents() {
-    if (names.empty()) {  // JT: Checks whether the gradebook currently has any student names.
-        cout << "No student records." << endl;  // JT: Displays a message if there are no students.
-        return;  // JT: Leaves the function because there is nothing to display.
+       void displayStudents() { // JT: Displays every student record in organized columns.
+       if (names.empty()) {  // JT: Checks whether the gradebook currently has any student names.
+       cout << "No student records." << endl;  // JT: Displays a message if there are no students.
+       return;  // JT: Leaves the function because there is nothing to display.
     }  // JT: Ends the empty-gradebook check.
 
     cout << fixed << setprecision(2);  // JT: Makes decimal scores display with exactly two decimal places.
@@ -86,8 +80,7 @@ void displayStudents() {
          << setw(12) << "Exam"
          << "Homework" << endl;
 
-    // JT: Visits every student using their vector index, starting at index zero.
-    for (int i = 0; i < names.size(); i++) {
+    for (int i = 0; i < names.size(); i++) {  // JT: Visits every student using their vector index, starting at index zero.
         cout << left << setw(5) << i + 1  // JT: Displays the student's position, starting at 1 instead of 0.
              << setw(25) << names[i]  // JT: Displays the student's name.
              << setw(12) << examScores[i]  // JT: Displays the exam score at the matching index.
