@@ -36,12 +36,13 @@ double getValidScore(string prompt) {   // JT: Asks the user for a valid score b
 
     cout << prompt;  // JT: Displays the message asking the user to enter a score.
 
-    
-    while (!(cin >> score) || score < 0 || score > 100) {     // JT: Repeats while the input fails or the score is outside the valid range.        cin.clear();  // JT: Clears the error state so the program can accept input again.
+    while (!(cin >> score) || score < 0 || score > 100) {  // JT: Repeats while the input fails or the score is outside the valid range.
+        cin.clear();  // JT: Clears the error state so the program can accept input again.
         cin.ignore(numeric_limits<streamsize>::max(), '\n');  // JT: Removes the invalid input from the input stream.
         cout << "Invalid. Enter a number from 0 to 100: ";  // JT: Asks the user to enter a valid score again.
     }  // JT: Ends the score validation loop.
-      cin.ignore(numeric_limits<streamsize>::max(), '\n');  // JT: Removes the leftover newline so getline works properly.
+
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');  // JT: Removes the leftover newline so getline works properly.
     return score;  // JT: Sends the valid score back to the function that called it.
 }  // JT: Ends the getValidScore function.
 
