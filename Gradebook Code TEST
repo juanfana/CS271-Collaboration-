@@ -14,7 +14,7 @@ vector<string> names;             // ALL: Stores the names of all students.
 vector<double> examScores;        // ALL: Stores exam scores at matching indexes.
 vector<double> homeworkAverages;  // ALL: Stores homework averages at matching indexes.
 
-The same index in all three vectors represents the same student.
+// The same index in all three vectors represents the same student.
 
 
 // ===================== PART 1: JUSTIN =====================
