@@ -8,7 +8,7 @@
 
 using namespace std;  // Allows us to use standard C++ names without repeatedly writing std::.
 
- ===================== STUDENT DATA SECTION =====================
+// ===================== STUDENT DATA SECTION =====================
 
 vector<string> names;             // ALL: Stores the names of all students.
 vector<double> examScores;        // ALL: Stores exam scores at matching indexes.
@@ -17,7 +17,7 @@ vector<double> homeworkAverages;  // ALL: Stores homework averages at matching i
 The same index in all three vectors represents the same student.
 
 
-===================== PART 1: JUSTIN =====================
+// ===================== PART 1: JUSTIN =====================
 
 void showMenu() {  // JT: Displays the main menu and returns nothing.
     cout << "\n===== Gradebook Manager =====" << endl;  // JT: Displays the title of the program.
